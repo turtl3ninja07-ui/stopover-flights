@@ -67,6 +67,9 @@ class StopoverSearch
                     }
                     $trip = new Itinerary($out, $in, $directPrice);
                     $nights = $trip->nights();
+                    if ($req->weekendOnly && ! $this->homeByMonday($trip)) {
+                        continue; // a weekend trip is home by Monday, stopovers included
+                    }
                     if ($nights >= $minNights && $nights <= $maxNights) {
                         $found[] = $trip;
                     }
@@ -169,6 +172,13 @@ class StopoverSearch
         usort($legs, fn (Leg $a, Leg $b) => $a->price() <=> $b->price());
 
         return $legs;
+    }
+
+    private function homeByMonday(Itinerary $trip): bool
+    {
+        $monday = CarbonImmutable::parse($trip->outbound->departAt()->format('Y-m-d'))->next(CarbonImmutable::MONDAY);
+
+        return $trip->inbound->arriveAt()->format('Y-m-d') <= $monday->format('Y-m-d');
     }
 
     /** @return list<Fare> */

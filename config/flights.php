@@ -7,6 +7,9 @@
 
 return [
 
+    // Made-up prices to try the site without an API token.
+    'demo' => (bool) env('FLIGHTS_DEMO', false),
+
     // Where trips start.
     'origins' => [
         'ATH' => 'Αθήνα',

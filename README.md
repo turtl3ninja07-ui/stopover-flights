@@ -29,6 +29,8 @@ TRAVELPAYOUTS_TOKEN=...
 TRAVELPAYOUTS_MARKER=...   # προαιρετικό, το partner id σου
 ```
 
+Χωρίς token μπορείς να δεις το site με ψεύτικες τιμές βάζοντας `FLIGHTS_DEMO=true` στο `.env`.
+
 Τρέξε `php artisan serve` και άνοιξε http://127.0.0.1:8000
 
 ## Ρυθμίσεις

@@ -136,7 +136,7 @@
                     <div class="head">
                         <div>
                             <div class="price">{{ $money($trip->price()) }}</div>
-                            <div class="meta">{{ $city($trip->outbound->first()->from) }} → {{ $city($trip->outbound->destination()) }} · {{ $trip->nights() }} νύχτες</div>
+                            <div class="meta">{{ $city($trip->outbound->first()->from) }} → {{ $city($trip->outbound->destination()) }} · {{ $trip->nights() }} {{ $trip->nights() === 1 ? 'νύχτα' : 'νύχτες' }}</div>
                         </div>
                         @if ($trip->savings() !== null && $trip->savings() > 0)
                             <div class="save">{{ $money($trip->savings()) }} φθηνότερο από τη φθηνότερη κανονική πτήση ({{ $money($trip->directPrice) }})</div>
@@ -144,10 +144,10 @@
                     </div>
                     @foreach (['Πήγαινε' => $trip->outbound, 'Επιστροφή' => $trip->inbound] as $title => $leg)
                         <div class="leg">
-                            <h3>{{ $title }}{{ $leg->hub() ? ' μέσω '.$city($leg->hub()) : ' (απευθείας)' }}</h3>
+                            <h3>{{ $title }} · {{ $leg->hub() ? 'ενδιάμεση στάση: '.$city($leg->hub()) : 'απευθείας' }}</h3>
                             @foreach ($leg->fares as $i => $fare)
                                 @if ($i > 0)
-                                    <div class="stop">Στάση στην {{ $city($fare->from) }}: {{ $duration($leg->stopoverMinutes()) }}</div>
+                                    <div class="stop">Στάση: {{ $city($fare->from) }}, {{ $duration($leg->stopoverMinutes()) }}</div>
                                 @endif
                                 <div class="flight">
                                     <div>
@@ -176,12 +176,12 @@
         const mode = form.querySelector('input[name=mode]:checked').value;
         form.querySelectorAll('[data-show]').forEach(el => {
             const on = el.dataset.show.split(' ').includes(mode);
-            el.style.display = on ? '' : 'none';
+            el.style.display = on ? 'block' : 'none';
             el.querySelectorAll('input, select').forEach(i => i.disabled = !on);
         });
         const days = document.getElementById('stopover-days');
         const isDays = form.stopover.value === 'days';
-        days.style.display = isDays ? '' : 'none';
+        days.style.display = isDays ? 'block' : 'none';
         days.querySelector('input').disabled = !isDays;
     }
     form.addEventListener('change', sync);

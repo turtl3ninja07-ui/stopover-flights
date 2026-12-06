@@ -30,7 +30,7 @@ class SearchPageTest extends TestCase
         ]))
             ->assertOk()
             ->assertSee('140 €')
-            ->assertSee('μέσω Βουδαπέστη')
+            ->assertSee('ενδιάμεση στάση: Βουδαπέστη')
             ->assertSee('https://book.test/ATHBUD', false);
     }
 

@@ -115,4 +115,26 @@ class StopoverSearchTest extends TestCase
         $this->assertCount(1, $results);
         $this->assertSame(CarbonImmutable::FRIDAY, $results[0]->outbound->departAt()->dayOfWeek);
     }
+
+    public function test_weekend_trip_must_be_home_by_monday(): void
+    {
+        $fake = (new FakeFareProvider)
+            // Thursday out with an overnight stop, back Monday with another: home Tuesday.
+            ->add('ATH', 'BUD', '2027-03-04T08:00:00+02:00', 30)
+            ->add('BUD', 'PRG', '2027-03-05T15:00:00+01:00', 20)
+            ->add('PRG', 'VIE', '2027-03-08T09:00:00+01:00', 20)
+            ->add('VIE', 'ATH', '2027-03-09T10:00:00+01:00', 30);
+
+        $req = $this->request([
+            'destination' => 'PRG',
+            'departFrom' => CarbonImmutable::parse('2027-03-01'),
+            'departTo' => CarbonImmutable::parse('2027-03-31'),
+            'minNights' => 1,
+            'stopoverType' => 'overnight',
+            'weekendOnly' => true,
+        ]);
+
+        $this->assertSame([], (new StopoverSearch($fake))->search($req));
+        $this->assertCount(1, (new StopoverSearch($fake))->search(new SearchRequest(...array_merge((array) $req, ['weekendOnly' => false]))));
+    }
 }
