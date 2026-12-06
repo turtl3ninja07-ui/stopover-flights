@@ -28,6 +28,14 @@ return [
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     ],
 
+    'travelpayouts' => [
+        'token' => env('TRAVELPAYOUTS_TOKEN'),
+        'marker' => env('TRAVELPAYOUTS_MARKER'),
+        'currency' => env('TRAVELPAYOUTS_CURRENCY', 'eur'),
+        'market' => env('TRAVELPAYOUTS_MARKET', 'gr'),
+        'cache_minutes' => (int) env('TRAVELPAYOUTS_CACHE_MINUTES', 360),
+    ],
+
     'slack' => [
         'notifications' => [
             'bot_user_oauth_token' => env('SLACK_BOT_USER_OAUTH_TOKEN'),
